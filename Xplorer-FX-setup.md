@@ -17,11 +17,10 @@ cards etc...
 * Compatible Playstation
 
 You need an early "fat" Playstation with a `PARALLEL I/O` port
-available at the back. The region shouldn't matter (the caetla
+available at the back. The region shouldn't matter (the Caetla
 firmware can handle both PAL and NTSC video output).
 
-Wikipedia has [a list of playstation models with a parallel connector]
-(https://en.wikipedia.org/wiki/PlayStation_models#Comparison_of_models). 
+Wikipedia has [a list of Playstation models with a parallel connector](https://en.wikipedia.org/wiki/PlayStation_models#Comparison_of_models). 
 
 The parallel connector was removed from newer fat Playstation models
 (starting with SCPH-900X apparently) and from the PSone so those can't
@@ -51,7 +50,7 @@ make them useless for our purposes.
 Of course those modules are no longer being produced but they're not
 difficult to find online in my experience.
 
-You can even find differences amongst different FX modules, there are
+You can even find differences among different FX modules, there are
 various EEPROM configurations. I don't know if all are supported by
 X-killer, for reference here's what my Xplorer FX module's PCB looks
 like:
@@ -65,7 +64,7 @@ like:
 I tested with Windows 7 but it should work with earlier versions.
 
 We'll only need windows for the initial flash of the caetla firmware,
-after that we'll be able to do everything from linux.
+after that we'll be able to do everything from Linux.
 
 * Parallel port
 
@@ -76,7 +75,7 @@ The cheap printer-to-USB dongles won't work, unfortunately. Apparently
 they don't truly emulate a real parallel port, only the
 printer-specific protocol or something like that. They're recognized
 as a printer interface and not a parallel port both on Windows and
-linux. Maybe they could be abused to communicate with an Xplorer FX
+Linux. Maybe they could be abused to communicate with an Xplorer FX
 module but it definitely won't work out of the box.
 
 I'm using a "LogiLink PC-0013" card connected on a PCI slot. Linux
@@ -103,9 +102,9 @@ menu displayed on the console's video output:
 ![Xplorer FX original ROM](https://raw.githubusercontent.com/wiki/simias/rustation/images/xplorer-original-rom.png)
 
 This default ROM is probably very nice if you want to cheat at
-videogames but it's not great for developping and running code. For
-this reason we'll reflash it with the (much less colorful) caetla-0.34
-ROM that we'll be able to control easily from the linux command line.
+video games but it's not great for developing and running code. For
+this reason we'll flash it with the (much less colorful) caetla-0.34
+ROM that we'll be able to control easily from the Linux command line.
 
 If instead the console boots up normally make sure the Xplorer-FX is
 plugged correctly and that its switch is in the `ON` position. You may
@@ -141,7 +140,7 @@ Caetla. Unfortunately I don't think there's any open source tool to do
 that, the only working program I've found runs on Windows (tested on
 Windows 7).
 
-So take your favourite Windows PC, install a parallel port PCI/PCIe
+So take your favorite Windows PC, install a parallel port PCI/PCIe
 card if it doesn't have one on the motherboard and make sure the
 drivers are correctly installed.
 
@@ -156,17 +155,16 @@ uses the "inpout32.dll" library to work on later Windows versions.
 
 For convenience I've bundled this updated version of x-killer, the
 inpout32.dll and the Caetla 0.34 ROM in a zip archive:
-[x-killer_caetla.zip]
-(https://raw.githubusercontent.com/wiki/simias/rustation/assets/x-killer_caetla.zip).
+[x-killer_caetla.zip](https://raw.githubusercontent.com/wiki/simias/rustation/assets/x-killer_caetla.zip).
 
 Before you run the `x-killer.exe` program you need to make sure the
 `inpout32.dll` sees your parallel port and is correctly initialized.
 
 In order to do this you must start a command line session *with
-administrator priviledges* in order for the inpout32 library to gain
+administrator privileges* in order for the inpout32 library to gain
 access to the parallel port. On Windows XP you should be administrator
 by default, on later versions you'll have to hunt the `Command Prompt`
-progam in the start menu, right click it and select "run as
+program in the start menu, right click it and select "run as
 administrator".
 
 From this administrator command prompt `cd` to the directory
@@ -199,7 +197,7 @@ it's not already done, start the console and fire up `x-killer.exe`
 
 You can mess around in x-killer's interface: it let's you dump memory
 cards, reset the console and many other things. More importantly it
-will let us reflash the module with Caetla so that we can use it in Linux.
+will let us flash the module with Caetla so that we can use it in Linux.
 
 In order to do this find `Tools -> ROM Manager` in x-killer's menu. In
 the file selector dialog select the `Caetla.034` file provided in the
@@ -229,7 +227,7 @@ everything from a decent OS.
 ## Catflap4linux
 
 In order to control the Playstation through the Xplorer FX module in
-linux you'll need to build the `catflap` command line utility, you can find the source here:
+Linux you'll need to build the `catflap` command line utility, you can find the source here:
 
 [https://github.com/hkzlab/catflap4linux](https://github.com/hkzlab/catflap4linux)
 
@@ -238,8 +236,7 @@ utility. You can dump/upload the contents of the RAM and Video RAM,
 dump and restore the contents of memory cards. And of course, you can
 upload your own programs!
 
-For instance you can try to run this simple executable: [helloworld.psexe]
-(https://raw.githubusercontent.com/wiki/simias/rustation/assets/helloworld.psexe).
+For instance you can try to run this simple executable: [helloworld.psexe](https://raw.githubusercontent.com/wiki/simias/rustation/assets/helloworld.psexe).
 
 Simply start the console and execute:
 
@@ -247,7 +244,7 @@ Simply start the console and execute:
 catflap run helloworld.psexe
 ```
 
-You shoud see a gradient appearing on the screen for a few seconds:
+You should see a gradient appearing on the screen for a few seconds:
 
 ![helloworld](https://raw.githubusercontent.com/wiki/simias/rustation/images/psx-helloworld.jpg)
 
@@ -277,7 +274,7 @@ a little while to complete (around 15s on my machine).
 ## Writing your own programs
 
 That should be the subject of another guide but basically you'll need
-a toolchain targetting `mipsel-unknown-elf`. At least an assembler but
+a toolchain targeting `mipsel-unknown-elf`. At least an assembler but
 you can use a full C compiler. There's an unofficial [PSX
 SDK](https://github.com/simias/psxsdk) available online that you can
 use, it basically lets you build a GCC crosscompiler and provides a
@@ -290,6 +287,6 @@ I wrote a small utility in Rust to convert the ELF binaries generated
 by gcc/binutils to the "EXE" format used on the playstation:
 [elf2psxe](https://github.com/simias/psx-sdk-rs/tree/master/elf2psexe).
 
-There's a similar utility in the PSX SDK mentionned above.
+There's a similar utility in the PSX SDK mentioned above.
 
 Good luck!
